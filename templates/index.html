@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS | Personal AI</title>
+<style>
+:root{--cyan:#38e8ff;--blue:#1688ff;--bg:#030914;--panel:#08182a;--line:#16496b;--muted:#8ba9c3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 40%,#0b2d51 0,#030914 48%,#01040a 100%);color:#eaf8ff;font-family:Segoe UI,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#38e8ff0a 1px,transparent 1px),linear-gradient(90deg,#38e8ff0a 1px,transparent 1px);background-size:38px 38px}
+header{height:70px;border-bottom:1px solid #16496b;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#020914cc;position:relative}
+.brand{font-size:21px;font-weight:800;letter-spacing:4px}.brand b{color:var(--cyan)}.status{font-size:11px;letter-spacing:2px;color:#8fffc7}.led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#42ffad;box-shadow:0 0 12px #42ffad;margin-right:8px}
+main{max-width:1300px;margin:auto;padding:28px 24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;min-height:calc(100vh - 110px);align-items:center;position:relative}
+.hero{text-align:center}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--cyan)}h1{font-size:clamp(42px,6vw,76px);letter-spacing:9px;margin:12px 0;text-shadow:0 0 28px #087bff}.sub{color:var(--muted);font-size:11px;letter-spacing:3px}
+.orb-area{height:390px;display:grid;place-items:center}.orb{width:270px;height:270px;border-radius:50%;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 25px #087bff)}
+.orb:before,.orb:after{content:"";position:absolute;inset:0;border:2px solid transparent;border-top-color:#43efff;border-bottom-color:#1688ff;border-radius:50%;animation:spin 5s linear infinite}
+.orb:after{inset:17px;border-left-color:#43efff;border-right-color:#1688ff;animation:spin 3s linear infinite reverse}
+.ring{position:absolute;inset:35px;border:1px dashed #43dfff;border-radius:50%;animation:spin 14s linear infinite}
+.core{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1688ff,#063568 55%,#031426);box-shadow:0 0 28px #20cfff,inset 0 0 25px #57eaff;font-weight:800;letter-spacing:2px}
+.core small{display:block;font-size:8px;text-align:center;color:#b9faff;margin-top:7px}
+@keyframes spin{to{transform:rotate(360deg)}}.listening .orb{animation:pulse .8s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.05);filter:drop-shadow(0 0 40px #20dfff)}}
+.panel{background:#061629ed;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 0 40px #001b35}.panel h2{font-size:12px;letter-spacing:3px;color:var(--cyan);margin:0 0 15px}
+.chat{height:300px;overflow:auto;background:#020b16;border:1px solid #143451;border-radius:11px;padding:14px;font-size:14px;line-height:1.55}
+.msg{margin:0 0 15px;white-space:pre-wrap;overflow-wrap:anywhere}.who{font-size:9px;letter-spacing:2px;color:var(--cyan);display:block;margin-bottom:4px}
+.entry{display:flex;gap:8px;margin-top:12px}.entry input{min-width:0;flex:1;background:#061426;border:1px solid #1a5278;border-radius:9px;padding:13px;color:white;outline:none}.btn{background:linear-gradient(135deg,#075da5,#06315b);border:1px solid #1b9bd0;color:white;border-radius:9px;padding:11px 14px;cursor:pointer;font-weight:700}.btn:hover{border-color:var(--cyan);box-shadow:0 0 13px #087bff}.mic{width:100%;margin-top:10px;letter-spacing:2px}.mic.active{background:#087d83}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.tools button{background:#071a2d;border:1px solid #16466b;color:#c8efff;padding:11px 6px;border-radius:8px;cursor:pointer}.tools button:hover{border-color:var(--cyan)}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:10px}.bottom button{background:none;border:0;color:#9fc9e8;text-decoration:underline;cursor:pointer}
+#notice{color:#ffd58a;font-size:11px;margin-top:10px;min-height:15px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:25px 16px}.orb-area{height:300px}.orb{width:220px;height:220px}.core{width:125px;height:125px}.panel{max-width:650px;width:100%;margin:auto}}
+</style></head>
+<body>
+<header><div class="brand">J.A.R.V.I.S<b>.</b></div><div class="status" id="status"><i class="led"></i>CHECKING SYSTEM</div></header>
+<main>
+<section class="hero" id="hero"><div class="eyebrow">PERSONAL AI ASSISTANT</div><h1>JARVIS</h1><div class="sub">VOICE · INTELLIGENCE · DESKTOP CONTROL</div>
+<div class="orb-area"><div class="orb"><div class="ring"></div><div class="core"><div>J.A.R.V.I.S<small id="orbstate">SYSTEM READY</small></div></div></div></div>
+<div class="eyebrow" id="state">READY FOR YOUR COMMAND</div></section>
+<section class="panel"><h2>◈ COMMAND CONSOLE</h2><div class="chat" id="chat"><div class="msg"><span class="who">JARVIS</span>Good day. I am online. Ask me anything, or use an approved desktop command below.</div></div>
+<div class="entry"><input id="prompt" placeholder="Ask JARVIS anything..." autocomplete="off"><button class="btn" id="send">SEND</button></div>
+<button class="btn mic" id="mic">🎙 ACTIVATE MICROPHONE</button>
+<div class="tools">
+<button data-action="notepad">▤ Notepad</button><button data-action="calculator">＋ Calculator</button><button data-action="explorer">▣ Explorer</button>
+<button data-action="youtube">▶ YouTube</button><button data-action="google">⌕ Google</button><button id="stopvoice">◼ Stop Voice</button>
+</div><div id="notice"></div>
+<div class="bottom"><span>Memory: local conversation history</span><button id="clear">Clear memory</button></div>
+</section></main>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('prompt'),notice=document.getElementById('notice');
+function add(who,text){let d=document.createElement('div');d.className='msg';let w=document.createElement('span');w.className='who';w.textContent=who;d.append(w,document.createTextNode(text));chat.append(d);chat.scrollTop=chat.scrollHeight}
+function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.rate=1;u.pitch=1;let voices=speechSynthesis.getVoices();let preferred=voices.find(v=>/female|zira|samantha|google.*english/i.test(v.name));if(preferred)u.voice=preferred;u.lang=/[\u0900-\u097f]/.test(t)?'hi-IN':'en-IN';speechSynthesis.speak(u)}
+async function send(){let message=input.value.trim();if(!message)return;input.value='';add('YOU',message);notice.textContent='JARVIS is thinking...';document.getElementById('state').textContent='PROCESSING';try{let r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});let data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');add('JARVIS',data.reply);say(data.reply);notice.textContent='';}catch(e){add('SYSTEM',e.message);notice.textContent='Check API key and server terminal.';}finally{document.getElementById('state').textContent='READY FOR YOUR COMMAND';}}
+document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+async function runAction(name){const labels={notepad:'Notepad',calculator:'Calculator',explorer:'File Explorer',youtube:'YouTube',google:'Google'};if(!confirm('Allow JARVIS to open '+labels[name]+'?'))return;notice.textContent='Running approved action...';try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});let d=await r.json();if(!r.ok)throw Error(d.error);add('JARVIS',d.message);notice.textContent=d.message;}catch(e){notice.textContent=e.message;}}
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>runAction(b.dataset.action));
+document.getElementById('stopvoice').onclick=()=>speechSynthesis.cancel();
+document.getElementById('clear').onclick=async()=>{if(!confirm('Clear saved conversation history?'))return;let r=await fetch('/api/clear-memory',{method:'POST'});let d=await r.json();chat.innerHTML='';add('JARVIS',d.message);};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('mic');
+if(!SR){mic.disabled=true;mic.textContent='VOICE INPUT NOT SUPPORTED · USE CHROME / EDGE';}else{let rec=new SR();rec.lang='en-IN';rec.interimResults=false;rec.onstart=()=>{mic.classList.add('active');mic.textContent='● LISTENING...';document.getElementById('hero').classList.add('listening');document.getElementById('orbstate').textContent='LISTENING'};rec.onend=()=>{mic.classList.remove('active');mic.textContent='🎙 ACTIVATE MICROPHONE';document.getElementById('hero').classList.remove('listening');document.getElementById('orbstate').textContent='SYSTEM READY'};rec.onerror=e=>{notice.textContent='Microphone: '+e.error};rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};mic.onclick=()=>{try{rec.start()}catch(e){rec.stop()}}}
+fetch('/api/status').then(r=>r.json()).then(s=>{document.getElementById('status').innerHTML='<i class="led"></i>'+(s.ready?'AI SYSTEM ONLINE':'API KEY REQUIRED');if(!s.ready)notice.textContent='Add your Gemini API key to .env, then restart JARVIS.'}).catch(()=>{document.getElementById('status').textContent='SERVER CONNECTION ERROR'});
+</script></body></html>
